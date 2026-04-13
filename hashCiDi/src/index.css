@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #111118;
+  --bg-card: rgba(255, 255, 255, 0.03);
+  --bg-card-hover: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-active: rgba(111, 76, 255, 0.5);
+
+  --accent-primary: #6f4cff;
+  --accent-secondary: #00d4ff;
+  --accent-green: #00ffb3;
+  --accent-pink: #ff4cac;
+
+  --text-primary: #f0f0ff;
+  --text-secondary: rgba(240, 240, 255, 0.55);
+  --text-muted: rgba(240, 240, 255, 0.3);
+
+  --glow-purple: 0 0 30px rgba(111, 76, 255, 0.3);
+  --glow-cyan: 0 0 30px rgba(0, 212, 255, 0.3);
+  --glow-green: 0 0 30px rgba(0, 255, 179, 0.25);
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Animated gradient background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 10%, rgba(111, 76, 255, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 35% at 80% 85%, rgba(0, 212, 255, 0.09) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 30% at 60% 40%, rgba(0, 255, 179, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--accent-primary); border-radius: 3px; }
